@@ -420,7 +420,7 @@ const FONTE_TIRA = "600 12px ui-monospace, Consolas, monospace";
       const cru = JSON.parse(sessionStorage.getItem(CHAVE_DA_ABA) || "{}");
       return {
         outros: Array.isArray(cru.outros) ? cru.outros.slice(0, MAXIMO_DE_OUTROS) : [],
-        alinhar: NOME_DO_ALINHAMENTO[cru.alinhar] ? cru.alinhar : "falta",
+        alinhar: NOME_DO_ALINHAMENTO[cru.alinhar] || cru.alinhar === "sem" ? cru.alinhar : "falta",
       };
     } catch (_e) {
       return { outros: [], alinhar: "falta" };
@@ -530,9 +530,12 @@ const FONTE_TIRA = "600 12px ui-monospace, Consolas, monospace";
             + "Escolher outro critério não o apaga; quem apaga é o automático "
             + "do refino.",
         }[chave];
+        b.title += " Clique no escolhido para tirar o alinhamento: cada oscilografia no tempo dela.";
+        // Clicar no ESCOLHIDO o desmarca: sem alinhamento (`sem`), as
+        // oscilografias só dividem a aba, e a seq. negativa de dois
+        // terminais avisa (21/11/2026).
         b.addEventListener("click", () => {
-          if (alinharPor === chave) return;
-          alinharPor = chave;
+          alinharPor = alinharPor === chave ? "sem" : chave;
           guardarAba();
           carregar();
           // A localização lê B no instante que o alinhamento manda.
@@ -13308,8 +13311,10 @@ const FONTE_TIRA = "600 12px ui-monospace, Consolas, monospace";
           // Pelo disparo (ou pela hora) a seq. negativa calcula assim mesmo,
           // e avisa (21/11/2026: nada se bloqueia).
           else if (pacoteLoc.alinhamento && pacoteLoc.alinhamento.aviso) {
-            const s = criar("span", "rf-selo-mao rf-selo-aviso",
-              `⚠ alinhado por «${NOME_DO_ALINHAMENTO[pacoteLoc.alinhamento.por] || pacoteLoc.alinhamento.por}»`);
+            const por = pacoteLoc.alinhamento.por;
+            const s = criar("span", "rf-selo-mao rf-selo-aviso", por === "sem"
+              ? "⚠ possivelmente não alinhadas"
+              : `⚠ alinhado por «${NOME_DO_ALINHAMENTO[por] || por}»`);
             s.title = pacoteLoc.alinhamento.aviso;
             li.append(s);
           }
@@ -19202,7 +19207,7 @@ const FONTE_TIRA = "600 12px ui-monospace, Consolas, monospace";
     const p = estadoLoc.pacote, al = p.alinhamento;
     if (!p.nomes || !p.nomes.B) return { ok: false, texto: "um terminal só: a seq. negativa fica de fora" };
     if (!al) return { ok: false, texto: "sem alinhamento" };
-    const nome = NOME_DO_ALINHAMENTO[al.por] || al.por;
+    const nome = al.por === "sem" ? "sem alinhamento" : NOME_DO_ALINHAMENTO[al.por] || al.por;
     // A precisão que o servidor dá é UMA amostra do registro mais lento.
     const prec = al.precisao_ms != null ? `, precisão de uma amostra (${numLoc(al.precisao_ms, 2)} ms)` : "";
     return { ok: al.por === "falta", texto: `B alinhado por «${nome}»${prec}` };
@@ -19370,8 +19375,7 @@ const FONTE_TIRA = "600 12px ui-monospace, Consolas, monospace";
       b.onclick = () => {
         const k = b.dataset.loc, v = b.dataset.v;
         if (k === "alinhar") {
-          if (alinharPor === v) return;
-          alinharPor = v;
+          alinharPor = alinharPor === v ? "sem" : v;
           guardarAba();
           carregar();
           pedirLocalizacao();

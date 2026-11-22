@@ -7486,9 +7486,12 @@ canvas.calc-previa[hidden] { display: none; }
 .tabela-do-cabecalho .cel-al { background: var(--pagina-lisa); border-left: 1px solid var(--borda); }
 .tabela-do-cabecalho tr.referencia td { background: var(--destaque-fraco); }
 .tabela-do-cabecalho td[title] { cursor: help; }
-.tabela-do-cabecalho .cel-terminal { cursor: default; }
-.terminal-do-ied { display: inline-flex; align-items: center; gap: 6px; }
-.nome-do-terminal { font-family: var(--sans); font-weight: 600; max-width: 260px;
+/* A coluna do terminal é a que CEDE: fica com a sobra da largura e, quando
+ * falta, o nome corta com reticências (o inteiro está no hover). Sem isso,
+ * com tudo em `nowrap`, a tabela passava da borda do cartão (21/11/2026). */
+.tabela-do-cabecalho .cel-terminal { cursor: default; width: 100%; max-width: 0; overflow: hidden; }
+.terminal-do-ied { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.nome-do-terminal { font-family: var(--sans); font-weight: 600; max-width: 260px; min-width: 0;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tabela-do-cabecalho .tirar-do-ied { margin-left: 6px; }
 .tabela-do-cabecalho .segundo-fato { color: var(--suave); }

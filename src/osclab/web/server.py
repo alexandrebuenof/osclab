@@ -735,10 +735,15 @@ def create_app() -> Flask:
         for letra, (outro, apelido, sha_outro) in zip("B", outros, strict=False):
             desl = alinhamento_mod.deslocamento(registro, outro, modo)
             d = desl["d"]
+            # O gravado só vale com «à mão» escolhido: o alinhamento é um só
+            # para a aba, e o km segue o que a tela mostra (21/11/2026). Com
+            # outro critério o gravado fica guardado, e volta com «à mão».
             if pedido_refino is not None and pedido_refino.get("b") == sha_outro:
                 pedido_d = pedido_refino.get("d")
-            else:
+            elif modo == alinhamento_mod.MAO:
                 pedido_d = acervo.refino_gravado(sha, sha_outro)
+            else:
+                pedido_d = None
             if pedido_d is not None:
                 escolha = refino_conta.deslocamento_do_painel(outro, d, pedido_d, registro)
                 if escolha["manual"]:
@@ -1473,7 +1478,8 @@ def _alinhar() -> str:
     corpo = request.get_json(silent=True)
     modo = str((corpo or {}).get("alinhar") or "") if isinstance(corpo, dict) else ""
     from osclab.plot import alinhamento
-    return modo if modo in alinhamento.MODOS + (alinhamento.MAO,) else alinhamento.MODOS[0]
+    validos = alinhamento.MODOS + (alinhamento.MAO, alinhamento.SEM)
+    return modo if modo in validos else alinhamento.MODOS[0]
 
 
 def _manuais(sha: str, outros: list) -> dict:

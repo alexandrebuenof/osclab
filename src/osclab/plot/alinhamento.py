@@ -26,6 +26,11 @@ dele. Cada outro registro ganha um DESLOCAMENTO `d`, em segundos, e um instante
 Sem falta detectada num dos registros, ele cai para o disparo; sem disparo,
 para a hora — e a tira diz qual valeu.
 
+E há o «à mão» (o aplicado no refino, `MAO`) e o SEM alinhamento (`SEM`,
+nenhum botão escolhido): as oscilografias só dividem a aba, `d` = 0. O
+alinhamento é UM SÓ para a aba inteira — gráficos, cabeçalho, eventos,
+painel localizador e refino seguem o mesmo critério (21/11/2026).
+
 ## A precisão é de UMA AMOSTRA, e isso vai escrito
 
 Alinhar pelo instante da falta acerta a amostra, não menos: a 1000 Hz, 1 ms.
@@ -65,8 +70,12 @@ MODOS = ("falta", "disparo", "hora")
 #: lado do registro, `acervo.refino_gravado`). Não é um critério que se
 #: calcula — sem o gravado, vale o primeiro dos `MODOS` (17/11/2026).
 MAO = "mao"
+#: Nenhum botão escolhido: SEM alinhamento. As oscilografias só dividem a
+#: aba, cada uma no tempo dela (`d` = 0). A conta da seq. negativa de dois
+#: terminais é feita assim mesmo, com aviso (decidido em 21/11/2026).
+SEM = "sem"
 NOMES = {"falta": "início da falta", "disparo": "disparo",
-         "hora": "hora do arquivo", MAO: "à mão"}
+         "hora": "hora do arquivo", MAO: "à mão", SEM: "sem alinhamento"}
 
 
 def instante_da_falta(registro: Record) -> float | None:
@@ -135,7 +144,9 @@ def deslocamento(base: Record, outro: Record, modo: str,
     """
     usado = None
     d = 0.0
-    if modo == MAO and manual is not None and math.isfinite(manual):
+    if modo == SEM:
+        usado = SEM
+    elif modo == MAO and manual is not None and math.isfinite(manual):
         usado, d = MAO, float(manual)
     modo = modo if modo in MODOS else MODOS[0]
     cabe = hora_cabe(base, outro)
@@ -168,7 +179,7 @@ def deslocamento(base: Record, outro: Record, modo: str,
 
     # Pela hora, a precisão é a do sincronismo dos relógios — não há número
     # a dar. Pelos outros, uma amostra do registro mais lento.
-    precisao = (None if usado == "hora"
+    precisao = (None if usado in ("hora", SEM)
                 else round(max(amostra_ms(base), amostra_ms(outro)), 3))
     return {"d": float(d), "por": usado or "nenhum", "precisao_ms": precisao,
             "relogio_ms": relogio, "fuso_declarado": fuso_declarado(base, outro),
@@ -270,6 +281,12 @@ def _aviso(usado: str | None, relogio_ms: float | None) -> str:
         return ((f"Relógio {dif} do A: o alinhamento pela hora carrega essa diferença."
                  if dif else "Alinhado pela hora: a diferença entre os relógios não se mediu.")
                 + " Para dois terminais, prefira o início da falta.")
+    if usado == SEM:
+        return ("Sem alinhamento: cada oscilografia está no tempo dela, como o "
+                "arquivo a gravou, e possivelmente as duas não estão alinhadas. "
+                "A seq. negativa de dois terminais é calculada assim mesmo e "
+                "sente esse deslocamento. Para localizar, alinhe pelo início "
+                "da falta.")
     if usado == "disparo":
         return ("Cada relé dispara num instante seu (pré-falta e partida de cada "
                 "ajuste): pelo disparo, um terminal pode ficar deslocado do outro, "

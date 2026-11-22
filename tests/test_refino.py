@@ -470,7 +470,8 @@ def test_o_gravado_vale_no_painel_ao_reabrir_e_so_para_o_seu_B(tmp_path, monkeyp
     a, b = par_tardio
     sha_a, sha_b = _par_no_acervo(tmp_path, monkeypatch, a.registro, b.registro)
     d = rf.alinhar(a, b, "auto", None)["confere"]["d"]
-    corpo = {"registros": [{"sha": sha_b}], "fonte": "manual",
+    # «à mão» escolhido: é com ele que o gravado vale (21/11/2026)
+    corpo = {"registros": [{"sha": sha_b}], "fonte": "manual", "alinhar": "mao",
              "manual": {"km": KM, "forma": "rx", "r": LINHA["r"], "x": LINHA["x"]}}
 
     def novo_cliente():
@@ -492,6 +493,20 @@ def test_o_gravado_vale_no_painel_ao_reabrir_e_so_para_o_seu_B(tmp_path, monkeyp
     assert m and m["gravado"] is True and m["d"] == pytest.approx(d)
     km = com["metodos"]["seqneg"]["km"]
     assert km == pytest.approx(rede.seqneg_ideal(CENARIO), abs=0.5)
+    # Outro critério na aba: o km segue ELE, e o gravado fica guardado
+    # (o alinhamento é um só para a aba, 21/11/2026).
+    pela_falta = cliente.post(f"/api/onda/{sha_a}/localizar",
+                              json=dict(corpo, alinhar="falta")).get_json()
+    assert pela_falta["alinhado_a_mao"] is None
+    assert pela_falta["alinhamento"]["por"] != "mao"
+    assert acervo.refino_gravado(sha_a, sha_b) == pytest.approx(d)
+    # Sem alinhamento: cada um no seu tempo, a seq. negativa calcula e avisa.
+    sem_al = cliente.post(f"/api/onda/{sha_a}/localizar",
+                          json=dict(corpo, alinhar="sem")).get_json()
+    assert sem_al["alinhado_a_mao"] is None
+    assert sem_al["alinhamento"]["por"] == "sem" and sem_al["alinhamento"]["d"] == 0.0
+    assert "possivelmente" in sem_al["alinhamento"]["aviso"]
+    assert "seqneg" in sem_al["metodos"]
 
     # «reabrir»: programa novo, registros relidos do disco, a tela sem nada
     acervo._abertos.clear()

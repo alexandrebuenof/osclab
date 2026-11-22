@@ -50,6 +50,17 @@ def test_o_disparo_alinha_e_avisa_sem_bloquear():
     assert alinhamento.deslocamento(a, b, "falta")["aviso"] == ""
 
 
+def test_sem_alinhamento_cada_um_no_seu_tempo_e_avisa():
+    """Nenhum botão escolhido: as duas só dividem a aba (d = 0), e a seq.
+    negativa de dois terminais avisa que podem não estar alinhadas."""
+    a, b = _outro(timedelta(milliseconds=40), disparo_s=0.05)
+    desl = alinhamento.deslocamento(a, b, alinhamento.SEM, manual=0.123)
+    assert desl["por"] == alinhamento.SEM and desl["d"] == 0.0
+    assert desl["precisao_ms"] is None
+    assert "possivelmente" in desl["aviso"] and "seq. negativa" in desl["aviso"]
+    assert alinhamento.NOMES[alinhamento.SEM] == "sem alinhamento"
+
+
 def test_o_relogio_por_extenso_escolhe_a_unidade_que_se_le():
     t = alinhamento.texto_do_relogio
     assert t(None) == ""
