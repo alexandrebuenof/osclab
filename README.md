@@ -70,7 +70,6 @@ osclab/
 │   └── web/               interface — e só ela
 ├── data/                  dados de referência que acompanham o programa
 ├── samples/               oscilografias de exemplo, usadas nos testes
-├── docs/                  requisitos, decisões e notas de projeto
 ├── tests/                 pytest
 └── tools/                 scripts de build e manutenção
 ```
@@ -101,7 +100,7 @@ ruff check .        # lint
 
 Verificado contra registros reais de **GE 850**, **Schneider MiCOM P139**,
 **SEL-421**, **SEL-451**, **SEL-487E** e **SEL-TWFL**. Cada esquisitice de fabricante que
-apareceu virou um teste — a lista está no `docs/regras-do-projeto.md`.
+apareceu virou um teste, em `tests/`.
 
 COMTRADE é norma aberta e os sete fabricantes do parque a geram — por isso é a
 base. Os formatos proprietários entram como leitores adicionais que convertem
