@@ -136,7 +136,7 @@ def _em_primario(registro: Record, canal: int, valor: complex) -> complex | None
     """Volt e ampère primários: TC/TP declarado e prefixo `k` tirado.
 
     `None` quando o canal está em secundário e o arquivo não declara a
-    relação — sem ela, não se converte (ver o docs/regras-do-projeto.md).
+    relação — sem ela, não se converte (ver `docs/regras-do-projeto.md`).
     """
     c = registro.analog_channels[canal]
     fator = unidades.fator_do_prefixo(c.unit)[0]

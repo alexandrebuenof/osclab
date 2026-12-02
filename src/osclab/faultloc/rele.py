@@ -16,7 +16,7 @@ Fora daqui, e por isso NÃO lidos: a GE grava num relatório à parte
 (`FaultReport*.txt`, `FRP_*.txt`), o SIPROTEC deixa no DIGSI, e Ingeteam,
 SEL-487E/787/751 não calculam. Para todos esses — e para qualquer relé que o
 programa nunca viu — o número se DIGITA na tela: o leitor é atalho, nunca
-condição (ver o docs/regras-do-projeto.md, «O leitor é universal»).
+condição (ver `docs/regras-do-projeto.md`, «O leitor é universal»).
 
 **O `FLOC` do SEL-421 não serve.** É uma das grandezas ERAQ do `.CEV` e parece
 a «variável do localizador», mas é constante no registro inteiro e traz a

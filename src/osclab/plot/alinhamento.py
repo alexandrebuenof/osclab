@@ -35,7 +35,7 @@ painel localizador e refino seguem o mesmo critério (21/11/2026).
 
 Alinhar pelo instante da falta acerta a amostra, não menos: a 1000 Hz, 1 ms.
 Serve para OLHAR — comparar as formas, ver quem disparou antes —, e não para
-calcular fasor entre dois registros: 1 ms são 21,6° a 60 Hz. Ver o docs/regras-do-projeto.md,
+calcular fasor entre dois registros: 1 ms são 21,6° a 60 Hz. Ver `docs/regras-do-projeto.md`,
 «Alinhar registros pelo instante da falta tem precisão de uma amostra».
 
 ## Para alinhar pela HORA, os dois carimbos vão para o UTC

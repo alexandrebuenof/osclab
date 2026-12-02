@@ -5,7 +5,7 @@
 Sem relação declarada, não se converte — e isso aparece (ver
 `plot/conversao.py`). Mas quem analisa às vezes SABE a relação que o arquivo
 não diz: está no unifilar, na placa do TC, no ajuste do relé. O leitor é
-universal (docs/regras-do-projeto.md): o que o arquivo não disser vira campo para digitar,
+universal (`docs/regras-do-projeto.md`): o que o arquivo não disser vira campo para digitar,
 nunca barreira.
 
 ## Onde a relação mora

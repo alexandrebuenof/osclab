@@ -1,9 +1,10 @@
 """A versão do OscLab e a comparação entre versões.
 
 A comparação existe por causa da atualização automática, que ainda não foi
-implementada (ver o marco 0.1 no docs/regras-do-projeto.md). Ela já está aqui, com teste, porque
-é a peça que decide se um pacote baixado substitui o que está rodando — e essa
-decisão não é lugar para ser escrita com pressa no dia da primeira release.
+implementada (ver o marco 0.1 em `docs/regras-do-projeto.md`). Ela já está
+aqui, com teste, porque é a peça que decide se um pacote baixado substitui
+o que está rodando — e essa decisão não é lugar para ser escrita com pressa
+no dia da primeira release.
 
 Regra que o resto do programa depende: **só `X.Y.Z` é uma versão publicável.**
 Um `0.2.0.dev3+g1a2b3c` é um instantâneo de desenvolvimento e nunca é oferecido

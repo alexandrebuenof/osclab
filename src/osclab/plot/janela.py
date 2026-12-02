@@ -406,7 +406,7 @@ def _atracoes(texto: str | None) -> frozenset[str]:
     neles** (12/11/2026). Achá-los é uma passada pela série de resolução
     cheia de cada sinal, em todo pedido de janela — num registro de ondas
     viajantes (milhões de amostras) eram 70 % de cada entalhe da roda —, e o
-    ímã vem só com as transições ligadas (ver o docs/regras-do-projeto.md). Ligar o pico ou o
+    ímã vem só com as transições ligadas (ver `docs/regras-do-projeto.md`). Ligar o pico ou o
     zero na setinha do ímã pede a janela de novo.
     """
     if texto is None:

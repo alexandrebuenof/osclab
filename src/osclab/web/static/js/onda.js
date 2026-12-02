@@ -19016,7 +19016,7 @@ const FONTE_TIRA = "600 12px ui-monospace, Consolas, monospace";
   const numLoc = (v, casas) => (v == null || !isFinite(v)) ? "—"
     : Number(v).toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas,
                                           signDisplay: "negative" });
-  /** Colunas de pixel DE VERDADE (ver o docs/regras-do-projeto.md: pixel de CSS × devicePixelRatio). */
+  /** Colunas de pixel DE VERDADE (ver `docs/regras-do-projeto.md`: pixel de CSS × devicePixelRatio). */
   const colunasLoc = (largura) => Math.max(100, Math.round(largura * (window.devicePixelRatio || 1)));
 
   async function pedirLocalizacao() {

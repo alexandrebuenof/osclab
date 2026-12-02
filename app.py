@@ -15,7 +15,7 @@ Modos:
     python app.py --skip-install     # não confere dependências
     python app.py --no-venv          # não usa virtualenv
 
-A estrutura do projeto está no README.md; as regras de trabalho, no docs/regras-do-projeto.md.
+A estrutura do projeto está no README.md; as regras de trabalho, em `docs/regras-do-projeto.md`.
 """
 
 from __future__ import annotations

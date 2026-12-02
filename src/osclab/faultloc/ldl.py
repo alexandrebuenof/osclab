@@ -562,7 +562,7 @@ def direcao(v2: complex, i2: complex, z1l: complex) -> bool | None:
 def _mais_proximas(tempo: np.ndarray, alvo: np.ndarray) -> np.ndarray:
     """O índice da amostra de `tempo` mais perto de cada `alvo`; −1 fora dele.
 
-    Sem interpolar: entre duas amostras não há medida (ver o docs/regras-do-projeto.md).
+    Sem interpolar: entre duas amostras não há medida (ver `docs/regras-do-projeto.md`).
     """
     if tempo.size == 0:
         return np.full(alvo.shape, -1, dtype=np.int64)
